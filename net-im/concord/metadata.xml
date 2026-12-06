@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<upstream>
+		<bugs-to>https://github.com/chojs23/concord/issues</bugs-to>
+		<changelog>https://github.com/chojs23/concord/releases</changelog>
+		<remote-id type="github">chojs23/concord</remote-id>
+	</upstream>
+</pkgmetadata>
