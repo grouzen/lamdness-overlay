@@ -30,6 +30,8 @@ sudo eselect repository enable lamdness
 │   ├── flopwire
 │   ├── flowmux
 │   ├── herdr
+│   ├── herdr-app
+│   ├── herdr-core
 │   ├── ollama-bin
 │   ├── ollana
 │   ├── reprompt
@@ -37,6 +39,7 @@ sudo eselect repository enable lamdness
 ├── dev-rust
 │   └── qv
 ├── dev-util
+│   ├── horse
 │   ├── jwt-cli
 │   ├── jwt-ui
 │   └── tuicr
@@ -47,6 +50,7 @@ sudo eselect repository enable lamdness
 ├── net-analyzer
 │   └── netscanner
 ├── net-im
+│   ├── concord
 │   ├── discord
 │   └── teams-for-linux
 ├── net-misc
