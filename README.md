@@ -52,6 +52,7 @@ sudo eselect repository enable lamdness
 ├── net-im
 │   ├── concord
 │   ├── discord
+│   ├── rusty-teams
 │   └── teams-for-linux
 ├── net-misc
 │   └── exodus
