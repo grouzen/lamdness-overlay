@@ -1,0 +1,85 @@
+Install resources through Portage and disable binary self-updates.
+
+--- a/src-vite/src/components/SettingsAbout.vue
++++ b/src-vite/src/components/SettingsAbout.vue
+@@ -84,37 +84,7 @@
+       </div>
+     </div>
+
+-    <!-- updates -->
+-    <div class="w-full ui-section">
+-      <div class="ui-section-header">
+-        <span >{{ $t('settings.about.section_updates') }}</span>
+-      </div>
+-      <div class="ui-section-row gap-4">
+-        <div class="min-w-0 flex-1 flex flex-col gap-0.5 text-sm leading-5">
+-          <div>{{ updateStatusText }}</div>
+-          <progress
+-            v-if="isDownloadingUpdate"
+-            class="progress progress-primary mt-1 h-1.5 w-full"
+-            :value="downloadPercent === null ? undefined : downloadPercent"
+-            max="100"
+-          ></progress>
+-        </div>
+-        <button
+-          class="btn btn-sm btn-ghost rounded-box bg-base-100 border border-base-content/30 text-base-content/70 hover:text-base-content shrink-0"
+-          :disabled="isCheckingUpdate || isInstallingUpdate || isDownloadingUpdate"
+-          @click="handleUpdateAction"
+-        >
+-          <span v-if="isCheckingUpdate || isInstallingUpdate || isDownloadingUpdate" class="loading loading-spinner loading-xs"></span>
+-          <span v-else>{{ updateButtonText }}</span>
+-        </button>
+-      </div>
+-      <div class="ui-section-row gap-4">
+-        <div class="flex flex-col gap-0.5 text-sm leading-5">
+-          <div>{{ $t('settings.general.auto_check_updates') }}</div>
+-        </div>
+-        <input type="checkbox" class="toggle toggle-primary toggle-sm" v-model="config.settings.autoCheckUpdates" />
+-      </div>
+-    </div>
++    <div class="text-sm opacity-60">Updates managed by Portage</div>
+   </div>
+ </template>
+
+--- a/src-vite/src/views/Home.vue
++++ b/src-vite/src/views/Home.vue
+@@ -546,7 +546,6 @@
+   uiStore.startupReady = true;
+   performance.mark('startup-first-content-ready');
+   void invoke('finish_startup', { model: config.settings.imageSearch.model || 0 }).catch(console.error);
+-  if (config.settings.autoCheckUpdates !== false) void checkForUpdates(false);
+ }
+ watch(databaseCorrupted, corrupted => {
+   if (!corrupted) return;
+--- a/src-tauri/src/main.rs
++++ b/src-tauri/src/main.rs
+@@ -106,7 +106,6 @@
+         .plugin(tauri_plugin_fs::init())
+         .plugin(tauri_plugin_dialog::init())
+         .plugin(tauri_plugin_process::init())
+-        .plugin(tauri_plugin_updater::Builder::new().build())
+         .manage(startup)
+         .manage(t_video::VideoManager::default())
+         .manage(t_ai::AiState(std::sync::Mutex::new(t_ai::AiEngine::new())))
+--- a/src-tauri/capabilities/default.json
++++ b/src-tauri/capabilities/default.json
+@@ -66,7 +66,6 @@
+     "aptabase:allow-track-event",
+     "shell:default",
+     "fs:default",
+-    "fs:scope",
+-    "updater:default"
++    "fs:scope"
+   ]
+ }
+--- a/src-tauri/tauri.conf.json
++++ b/src-tauri/tauri.conf.json
+@@ -61,8 +61,6 @@
+       "icons/icon.icns"
+     ],
+     "resources": {
+-      "resources/models/*": "models",
+-      "resources/ffmpeg/*": "ffmpeg",
+       "../THIRD_PARTY_NOTICES.txt": "licenses/THIRD_PARTY_NOTICES.txt"
+     }
+   },
