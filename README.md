@@ -63,8 +63,10 @@ sudo eselect repository enable lamdness
 │   └── impala
 ├── sys-cluster
 │   └── kdash
-└── sys-process
-    └── pik
+├── sys-process
+│   └── pik
+└── x11-misc
+    └── i3-restore
 ```
 
 Enjoy!
